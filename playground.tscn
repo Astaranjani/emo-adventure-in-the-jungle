@@ -1,4 +1,4 @@
-[gd_scene load_steps=205 format=3 uid="uid://cond0j55syucq"]
+[gd_scene load_steps=209 format=3 uid="uid://cond0j55syucq"]
 
 [ext_resource type="Script" uid="uid://dyxl3ueog8t14" path="res://character_body_2d.gd" id="1_67vu1"]
 [ext_resource type="Texture2D" uid="uid://w1osegmmx61a" path="res://Sprites/Daying/0_Forest_Ranger_Dying_000.png" id="1_ql83w"]
@@ -148,12 +148,12 @@
 [ext_resource type="Texture2D" uid="uid://c6pk8rbyrdj4p" path="res://Sprites/Shooting in The Air/0_Forest_Ranger_Shooting in The Air_006.png" id="145_n1cmf"]
 [ext_resource type="Texture2D" uid="uid://dbtbrvdltd4xl" path="res://Sprites/Shooting in The Air/0_Forest_Ranger_Shooting in The Air_007.png" id="146_6vwri"]
 [ext_resource type="Texture2D" uid="uid://dqu1uaiowg7cr" path="res://Sprites/Shooting in The Air/0_Forest_Ranger_Shooting in The Air_008.png" id="147_f4tuw"]
-[ext_resource type="Texture2D" uid="uid://cbj42nxa5cr4o" path="res://Sprites/sliding/0_Forest_Ranger_Sliding_000.png" id="148_kqw8y"]
-[ext_resource type="Texture2D" uid="uid://cv0x3d6f3nka0" path="res://Sprites/sliding/0_Forest_Ranger_Sliding_001.png" id="149_iby85"]
-[ext_resource type="Texture2D" uid="uid://dxon3wkljf553" path="res://Sprites/sliding/0_Forest_Ranger_Sliding_002.png" id="150_x308y"]
-[ext_resource type="Texture2D" uid="uid://drf1kw140dcv2" path="res://Sprites/sliding/0_Forest_Ranger_Sliding_003.png" id="151_8w7y4"]
-[ext_resource type="Texture2D" uid="uid://b51eiome8bh06" path="res://Sprites/sliding/0_Forest_Ranger_Sliding_004.png" id="152_hxat7"]
-[ext_resource type="Texture2D" uid="uid://dqobbjr8c0u2m" path="res://Sprites/sliding/0_Forest_Ranger_Sliding_005.png" id="153_4ju6n"]
+[ext_resource type="Texture2D" uid="uid://cbj42nxa5cr4o" path="res://Sprites/Sliding/0_Forest_Ranger_Sliding_000.png" id="148_kqw8y"]
+[ext_resource type="Texture2D" uid="uid://cv0x3d6f3nka0" path="res://Sprites/Sliding/0_Forest_Ranger_Sliding_001.png" id="149_iby85"]
+[ext_resource type="Texture2D" uid="uid://dxon3wkljf553" path="res://Sprites/Sliding/0_Forest_Ranger_Sliding_002.png" id="150_x308y"]
+[ext_resource type="Texture2D" uid="uid://drf1kw140dcv2" path="res://Sprites/Sliding/0_Forest_Ranger_Sliding_003.png" id="151_8w7y4"]
+[ext_resource type="Texture2D" uid="uid://b51eiome8bh06" path="res://Sprites/Sliding/0_Forest_Ranger_Sliding_004.png" id="152_hxat7"]
+[ext_resource type="Texture2D" uid="uid://dqobbjr8c0u2m" path="res://Sprites/Sliding/0_Forest_Ranger_Sliding_005.png" id="153_4ju6n"]
 [ext_resource type="Texture2D" uid="uid://bv6ri81xq8pyw" path="res://Sprites/Throwing/0_Forest_Ranger_Throwing_000.png" id="154_ovovy"]
 [ext_resource type="Texture2D" uid="uid://cmsjpvpiqqj7c" path="res://Sprites/Throwing/0_Forest_Ranger_Throwing_001.png" id="155_gkvp4"]
 [ext_resource type="Texture2D" uid="uid://cpxg75skxooes" path="res://Sprites/Throwing/0_Forest_Ranger_Throwing_002.png" id="156_76sso"]
@@ -202,6 +202,9 @@
 [ext_resource type="Texture2D" uid="uid://cpwokx600v3of" path="res://Sprites/Walking/0_Forest_Ranger_Walking_021.png" id="199_u6o5c"]
 [ext_resource type="Texture2D" uid="uid://dyhdsmdo70jpn" path="res://Sprites/Walking/0_Forest_Ranger_Walking_022.png" id="200_dptgn"]
 [ext_resource type="Texture2D" uid="uid://x46iadxoc1dq" path="res://Sprites/Walking/0_Forest_Ranger_Walking_023.png" id="201_xywpq"]
+[ext_resource type="PackedScene" uid="uid://dafe5fv2hy6ep" path="res://scenes/minotur.tscn" id="203_ovy7a"]
+[ext_resource type="PackedScene" uid="uid://cm4e3odxfct11" path="res://scenes/miniomino.tscn" id="204_2u61r"]
+[ext_resource type="PackedScene" uid="uid://dgsd47xevvfil" path="res://Player/npc.tscn" id="205_0vqpc"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_edjgo"]
 
@@ -896,6 +899,9 @@ animations = [{
 "speed": 15.0
 }]
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0vqpc"]
+size = Vector2(2000, 100)
+
 [node name="Playground" type="Node2D"]
 
 [node name="CharacterBody2D" type="CharacterBody2D" parent="."]
@@ -905,7 +911,36 @@ script = ExtResource("1_67vu1")
 shape = SubResource("CircleShape2D_edjgo")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="CharacterBody2D"]
-position = Vector2(528, 308)
-scale = Vector2(0.67333335, 0.67333335)
+position = Vector2(67.03309, 464.96692)
+scale = Vector2(0.24881537, 0.24881537)
 sprite_frames = SubResource("SpriteFrames_m3ln2")
 animation = &"daying"
+
+[node name="Camera2D" type="Camera2D" parent="CharacterBody2D"]
+position = Vector2(69, 469)
+zoom = Vector2(0.9, 0.9)
+position_smoothing_enabled = true
+
+[node name="BaseCharacter" parent="." instance=ExtResource("203_ovy7a")]
+position = Vector2(1046, 1135)
+scale = Vector2(0.39658505, 0.39658505)
+
+[node name="BaseCharacter2" parent="." instance=ExtResource("204_2u61r")]
+position = Vector2(1376, 1136)
+
+[node name="NPC" parent="." instance=ExtResource("205_0vqpc")]
+position = Vector2(653, 1134)
+
+[node name="Ground" type="StaticBody2D" parent="."]
+position = Vector2(602, 726)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
+shape = SubResource("RectangleShape2D_0vqpc")
+
+[node name="ColorRect" type="ColorRect" parent="Ground/CollisionShape2D"]
+custom_minimum_size = Vector2(2000, 100)
+offset_left = -974.0
+offset_top = 479.0
+offset_right = 1026.0
+offset_bottom = 579.0
+color = Color(0.35051683, 0.25536308, 0.0909966, 1)

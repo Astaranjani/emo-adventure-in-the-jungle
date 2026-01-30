@@ -1,0 +1,100 @@
+[gd_scene load_steps=22 format=3 uid="uid://dgsd47xevvfil"]
+
+[ext_resource type="Texture2D" uid="uid://b3jkrb0txv5l7" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_000.png" id="1_07jn4"]
+[ext_resource type="Script" uid="uid://cv1aci3qetggx" path="res://Player/npc.gd" id="1_wq8we"]
+[ext_resource type="Texture2D" uid="uid://1tnb1dwwtx0q" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_001.png" id="2_wq8we"]
+[ext_resource type="Texture2D" uid="uid://ea8l4umfjxmc" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_002.png" id="3_2ojbf"]
+[ext_resource type="Texture2D" uid="uid://okvaiemac5fn" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_003.png" id="4_rq0r7"]
+[ext_resource type="Texture2D" uid="uid://cg5w46p2dco8e" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_004.png" id="5_yk787"]
+[ext_resource type="Texture2D" uid="uid://chtbryknsh6vc" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_005.png" id="6_dsmko"]
+[ext_resource type="Texture2D" uid="uid://cj067ijsvnxxi" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_006.png" id="7_vexuc"]
+[ext_resource type="Texture2D" uid="uid://7dofbwfc3h00" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_007.png" id="8_h36d3"]
+[ext_resource type="Texture2D" uid="uid://droll7rc6jpkv" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_008.png" id="9_uxd25"]
+[ext_resource type="Texture2D" uid="uid://rx03tvoa0wqr" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_009.png" id="10_umnsj"]
+[ext_resource type="Texture2D" uid="uid://cn6xpuwn6xk1p" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_010.png" id="11_njcfs"]
+[ext_resource type="Texture2D" uid="uid://cxhuv88vnhjfw" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_011.png" id="12_b347d"]
+[ext_resource type="Texture2D" uid="uid://c88vujjrryl83" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_012.png" id="13_rwgfm"]
+[ext_resource type="Texture2D" uid="uid://cb4c6l1t8ei75" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_013.png" id="14_xwhdl"]
+[ext_resource type="Texture2D" uid="uid://dlauul8oltcse" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_014.png" id="15_47ntn"]
+[ext_resource type="Texture2D" uid="uid://f0o4jpankpe3" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_015.png" id="16_giwc6"]
+[ext_resource type="Texture2D" uid="uid://5efsw32u25sh" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_016.png" id="17_twk05"]
+[ext_resource type="Texture2D" uid="uid://dueof13lgwqcx" path="res://assets/caracter1/Forest_Ranger_2/PNG/PNG Sequences/Idle/0_Forest_Ranger_Idle_017.png" id="18_uil24"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vxwmm"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_07jn4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_wq8we")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_2ojbf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_rq0r7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_yk787")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_dsmko")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_vexuc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_h36d3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_uxd25")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_umnsj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_njcfs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_b347d")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_rwgfm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_xwhdl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_47ntn")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_giwc6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_twk05")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_uil24")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 15.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_unk4s"]
+radius = 78.31347
+
+[node name="NPC" type="CharacterBody2D"]
+script = ExtResource("1_wq8we")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+position = Vector2(1.9073486e-06, 1.9073486e-06)
+scale = Vector2(0.2309722, 0.2309722)
+sprite_frames = SubResource("SpriteFrames_vxwmm")
+animation = &"idle"
+
+[node name="InteractionArea" type="Area2D" parent="."]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea"]
+shape = SubResource("CircleShape2D_unk4s")

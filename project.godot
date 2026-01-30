@@ -11,9 +11,14 @@ config_version=5
 [application]
 
 config/name="myproject"
+run/main_scene="uid://cond0j55syucq"
 config/features=PackedStringArray("4.5", "Forward Plus")
 config/icon="res://icon.svg"
 
 [dotnet]
 
 project/assembly_name="myproject"
+
+[editor_plugins]
+
+enabled=PackedStringArray()

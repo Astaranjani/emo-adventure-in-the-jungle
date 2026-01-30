@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3 uid="uid://iehaejic3id8"]
+
+[ext_resource type="Script" uid="uid://3rg5n1tu1y5n" path="res://scenes/arrow.gd" id="1_23jat"]
+[ext_resource type="Texture2D" uid="uid://x1goed0wjbqb" path="res://assets/caracter1/Forest_Ranger_1/PNG/Vector Parts/Arrow.png" id="1_umosx"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_23jat"]
+size = Vector2(20, 5)
+
+[node name="Arrow" type="Area2D"]
+script = ExtResource("1_23jat")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_umosx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_23jat")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
