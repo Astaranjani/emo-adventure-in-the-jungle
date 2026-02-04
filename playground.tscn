@@ -929,7 +929,8 @@ scale = Vector2(0.39658505, 0.39658505)
 position = Vector2(1376, 1136)
 
 [node name="NPC" parent="." instance=ExtResource("205_0vqpc")]
-position = Vector2(653, 1134)
+position = Vector2(644, 408)
+disable_mode = 2
 
 [node name="Ground" type="StaticBody2D" parent="."]
 position = Vector2(602, 726)
@@ -944,3 +945,4 @@ offset_top = 479.0
 offset_right = 1026.0
 offset_bottom = 579.0
 color = Color(0.35051683, 0.25536308, 0.0909966, 1)
+metadata/_edit_use_anchors_ = true

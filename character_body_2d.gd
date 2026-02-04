@@ -124,13 +124,20 @@ func shoot():
 func spawn_arrow():
 	var arrow = ARROW_SCENE.instantiate()
 	
-	var spawn_offset = 30
+	# Gunakan global_position agar posisi panah 100% akurat di layar game
+	var spawn_pos = global_position 
+	
+	# Atur offset sedikit ke depan dan sesuaikan tinggi panah (Y)
+	# Ubah angka -10 jika panah masih terlalu tinggi atau rendah dari tangan
+	var height_offset = -10 
+	var forward_offset = 30
+	
 	if sprite.flip_h:
-		arrow.position = position + Vector2(-spawn_offset, 0)
 		arrow.direction = -1
+		arrow.global_position = spawn_pos + Vector2(-forward_offset, height_offset)
 	else:
-		arrow.position = position + Vector2(spawn_offset, 0)
 		arrow.direction = 1
+		arrow.global_position = spawn_pos + Vector2(forward_offset, height_offset)
 	
 	get_parent().add_child(arrow)
 

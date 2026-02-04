@@ -22,3 +22,7 @@ project/assembly_name="myproject"
 [editor_plugins]
 
 enabled=PackedStringArray()
+
+[importer_defaults]
+
+image={}

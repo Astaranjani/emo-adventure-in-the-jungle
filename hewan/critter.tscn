@@ -1,0 +1,73 @@
+[gd_scene load_steps=5 format=3 uid="uid://bul0ptgy5rj3j"]
+
+[ext_resource type="Script" uid="uid://cx3bv3e1tl5mr" path="res://hewan/critter.gd" id="1_fpobu"]
+[ext_resource type="Texture2D" uid="uid://d0x26ig0mgxoh" path="res://assets/bassic_map/critters/critters/stag/critter_stag_SW_walk.png" id="2_v1756"]
+
+[sub_resource type="Animation" id="Animation_d6aso"]
+resource_name = "walk"
+markers = [{
+"color": Color(1, 1, 1, 1),
+"name": &"0",
+"time": 0.0
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"10",
+"time": 0.8
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"9",
+"time": 0.7
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"8",
+"time": 0.6
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"7",
+"time": 0.5
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"6",
+"time": 0.4
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"5",
+"time": 0.3
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"4",
+"time": 0.2
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"2",
+"time": 0.06666667
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"3",
+"time": 0.13333334
+}, {
+"color": Color(1, 1, 1, 1),
+"name": &"11",
+"time": 0.9
+}]
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ot67f"]
+_data = {
+&"walk": SubResource("Animation_d6aso")
+}
+
+[node name="critter" type="CharacterBody2D"]
+position = Vector2(98, 52)
+script = ExtResource("1_fpobu")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_v1756")
+hframes = 12
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+root_node = NodePath("../Sprite2D")
+libraries = {
+&"": SubResource("AnimationLibrary_ot67f")
+}
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]

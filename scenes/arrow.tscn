@@ -4,15 +4,19 @@
 [ext_resource type="Texture2D" uid="uid://x1goed0wjbqb" path="res://assets/caracter1/Forest_Ranger_1/PNG/Vector Parts/Arrow.png" id="1_umosx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_23jat"]
-size = Vector2(20, 5)
+custom_solver_bias = 0.414
+size = Vector2(0, 0)
 
 [node name="Arrow" type="Area2D"]
 script = ExtResource("1_23jat")
 
 [node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(13.9216585, 1.9999995)
+scale = Vector2(0.17187499, 0.17187499)
 texture = ExtResource("1_umosx")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+skew = -0.74351025
 shape = SubResource("RectangleShape2D_23jat")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
