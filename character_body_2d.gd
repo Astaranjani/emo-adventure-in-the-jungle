@@ -2,8 +2,8 @@ extends CharacterBody2D
 
 # === MOVEMENT SETTINGS ===
 const SPEED = 200.0
-const JUMP_VELOCITY = -400.0
-const HIGH_JUMP_VELOCITY = -600.0
+const JUMP_VELOCITY = -800.0
+const HIGH_JUMP_VELOCITY = -1000.0
 const SLIDE_SPEED = 350.0
 const SLIDE_DURATION = 0.5
 const ATTACK_DURATION = 0.4
