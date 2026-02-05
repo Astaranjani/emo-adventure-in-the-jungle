@@ -934,6 +934,78 @@ position = Vector2(1148, -115)
 position = Vector2(605, 59)
 disable_mode = 2
 
+[node name="Ground2" type="StaticBody2D" parent="."]
+position = Vector2(2569, 659)
+
+[node name="ColorRect" type="ColorRect" parent="Ground2"]
+custom_minimum_size = Vector2(2000, 100)
+offset_left = -996.0
+offset_top = -51.0
+offset_right = 1004.0
+offset_bottom = 49.0
+color = Color(0.35051683, 0.25536308, 0.0909966, 1)
+metadata/_edit_use_anchors_ = true
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground2"]
+position = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_0vqpc")
+metadata/_edit_group_ = true
+
+[node name="Ground3" type="StaticBody2D" parent="."]
+position = Vector2(-1812, 515)
+
+[node name="ColorRect" type="ColorRect" parent="Ground3"]
+custom_minimum_size = Vector2(2000, 100)
+offset_left = -996.0
+offset_top = -51.0
+offset_right = 1004.0
+offset_bottom = 49.0
+color = Color(0.35051683, 0.25536308, 0.0909966, 1)
+metadata/_edit_use_anchors_ = true
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground3"]
+position = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_0vqpc")
+metadata/_edit_group_ = true
+
+[node name="Ground4" type="StaticBody2D" parent="."]
+position = Vector2(-605, 833)
+
+[node name="ColorRect" type="ColorRect" parent="Ground4"]
+custom_minimum_size = Vector2(2000, 100)
+offset_left = -996.0
+offset_top = -51.0
+offset_right = 1004.0
+offset_bottom = 49.0
+color = Color(0.35051683, 0.25536308, 0.0909966, 1)
+metadata/_edit_use_anchors_ = true
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground4"]
+position = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_0vqpc")
+metadata/_edit_group_ = true
+
+[node name="Ground5" type="StaticBody2D" parent="."]
+position = Vector2(1635, 1025)
+
+[node name="ColorRect" type="ColorRect" parent="Ground5"]
+custom_minimum_size = Vector2(2000, 100)
+offset_left = -996.0
+offset_top = -51.0
+offset_right = 1004.0
+offset_bottom = 49.0
+color = Color(0.35051683, 0.25536308, 0.0909966, 1)
+metadata/_edit_use_anchors_ = true
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground5"]
+position = Vector2(2, 1)
+shape = SubResource("RectangleShape2D_0vqpc")
+metadata/_edit_group_ = true
+
 [node name="Ground" type="StaticBody2D" parent="."]
 position = Vector2(547, 346)
 
@@ -948,78 +1020,6 @@ metadata/_edit_use_anchors_ = true
 metadata/_edit_group_ = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Ground"]
-position = Vector2(2, 1)
-shape = SubResource("RectangleShape2D_0vqpc")
-metadata/_edit_group_ = true
-
-[node name="Ground" type="StaticBody2D" parent="Ground"]
-position = Vector2(-1629, 282)
-
-[node name="ColorRect" type="ColorRect" parent="Ground/Ground"]
-custom_minimum_size = Vector2(2000, 100)
-offset_left = -996.0
-offset_top = -51.0
-offset_right = 1004.0
-offset_bottom = 49.0
-color = Color(0.35051683, 0.25536308, 0.0909966, 1)
-metadata/_edit_use_anchors_ = true
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground"]
-position = Vector2(2, 1)
-shape = SubResource("RectangleShape2D_0vqpc")
-metadata/_edit_group_ = true
-
-[node name="Ground" type="StaticBody2D" parent="Ground/Ground"]
-position = Vector2(2920, 12)
-
-[node name="ColorRect" type="ColorRect" parent="Ground/Ground/Ground"]
-custom_minimum_size = Vector2(2000, 100)
-offset_left = -996.0
-offset_top = -51.0
-offset_right = 1004.0
-offset_bottom = 49.0
-color = Color(0.35051683, 0.25536308, 0.0909966, 1)
-metadata/_edit_use_anchors_ = true
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground/Ground"]
-position = Vector2(2, 1)
-shape = SubResource("RectangleShape2D_0vqpc")
-metadata/_edit_group_ = true
-
-[node name="Ground" type="StaticBody2D" parent="Ground/Ground/Ground"]
-position = Vector2(-3778, -630)
-
-[node name="ColorRect" type="ColorRect" parent="Ground/Ground/Ground/Ground"]
-custom_minimum_size = Vector2(2000, 100)
-offset_left = -996.0
-offset_top = -51.0
-offset_right = 1004.0
-offset_bottom = 49.0
-color = Color(0.35051683, 0.25536308, 0.0909966, 1)
-metadata/_edit_use_anchors_ = true
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground/Ground/Ground"]
-position = Vector2(2, 1)
-shape = SubResource("RectangleShape2D_0vqpc")
-metadata/_edit_group_ = true
-
-[node name="Ground" type="StaticBody2D" parent="Ground/Ground/Ground/Ground"]
-position = Vector2(903, -470)
-
-[node name="ColorRect" type="ColorRect" parent="Ground/Ground/Ground/Ground/Ground"]
-custom_minimum_size = Vector2(2000, 100)
-offset_left = -996.0
-offset_top = -51.0
-offset_right = 1004.0
-offset_bottom = 49.0
-color = Color(0.35051683, 0.25536308, 0.0909966, 1)
-metadata/_edit_use_anchors_ = true
-metadata/_edit_group_ = true
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Ground/Ground/Ground/Ground/Ground"]
 position = Vector2(2, 1)
 shape = SubResource("RectangleShape2D_0vqpc")
 metadata/_edit_group_ = true
