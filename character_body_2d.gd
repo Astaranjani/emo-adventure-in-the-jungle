@@ -1,30 +1,30 @@
 extends CharacterBody2D
 
 # === MOVEMENT SETTINGS ===
-const SPEED = 200.0
-const JUMP_VELOCITY = -800.0
-const HIGH_JUMP_VELOCITY = -1000.0
-const SLIDE_SPEED = 350.0
-const SLIDE_DURATION = 0.5
+const SPEED = 50.0
+const JUMP_HEIGHT = 16.0  # Height untuk naik 1 layer (2 × tile_height)
 const ATTACK_DURATION = 0.4
 
-# === PRELOAD ===
-const ARROW_SCENE = preload("res://scenes/arrow.tscn")
-
 # === STATE ===
-var is_sliding = false
-var slide_timer = 0.0
-var slide_direction = 1
 var is_attacking = false
+var is_jumping = false
 var attack_timer = 0.0
-var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
+var jump_timer = 0.0
+var jump_start_y = 0.0
+var tile_height = 8  # Untuk isometric 32×16
+var base_y = 0
+var current_layer = 0
+var target_layer = 0  # Layer tujuan saat jump
 
 # === REFERENCES ===
 @onready var sprite = $AnimatedSprite2D
+@onready var camera = $Camera2D
 
 func _ready():
 	sprite.play("idle")
 	sprite.speed_scale = 1.5
+	add_to_group("player")
+	base_y = global_position.y
 
 func _physics_process(delta):
 	# Handle attack timer
@@ -34,26 +34,18 @@ func _physics_process(delta):
 			is_attacking = false
 			sprite.play("idle")
 	
-	# Apply gravity
-	if not is_on_floor():
-		velocity.y += gravity * delta
-	
-	# Handle sliding
-	if is_sliding:
-		handle_slide(delta)
-		move_and_slide()
+	# Handle jump
+	if is_jumping:
+		handle_jump(delta)
 		return
 	
 	# Handle attacking
 	if is_attacking:
-		velocity.x = 0
+		velocity = Vector2.ZERO
 		move_and_slide()
 		return
 	
-	# Handle jump
-	handle_jump()
-	
-	# Handle horizontal movement
+	# Handle movement
 	handle_movement()
 	
 	# Update animation
@@ -61,102 +53,137 @@ func _physics_process(delta):
 	
 	# Move character
 	move_and_slide()
+	
+	# Adjust height
+	adjust_height_for_tiles()
+	
+	# Check water death
+	check_water_death()
 
 func handle_movement():
-	var direction = 0
+	var direction = Vector2.ZERO
 	
+	if Input.is_key_pressed(KEY_W):
+		direction.y = -1
+	if Input.is_key_pressed(KEY_S):
+		direction.y = 1
 	if Input.is_key_pressed(KEY_A):
-		direction = -1
-	elif Input.is_key_pressed(KEY_D):
-		direction = 1
+		direction.x = -1
+	if Input.is_key_pressed(KEY_D):
+		direction.x = 1
 	
-	if direction != 0:
-		velocity.x = direction * SPEED
-		sprite.flip_h = (direction < 0)
+	direction = direction.normalized()
+	
+	if direction != Vector2.ZERO:
+		# Check if trying to move to different layer
+		var next_pos = global_position + (direction * SPEED * get_physics_process_delta_time())
+		var next_layer = get_layer_at_position(next_pos)
+		
+		# Kalau beda layer, block movement (kecuali jump)
+		if next_layer != current_layer:
+			velocity = Vector2.ZERO
+			return
+		
+		velocity = direction * SPEED
+		
+		if direction.x != 0:
+			sprite.flip_h = (direction.x < 0)
 	else:
-		velocity.x = move_toward(velocity.x, 0, SPEED)
+		velocity = velocity.move_toward(Vector2.ZERO, SPEED)
 
-func handle_jump():
-	if Input.is_action_just_pressed("ui_accept") and is_on_floor():
-		if Input.is_key_pressed(KEY_SHIFT):
-			velocity.y = HIGH_JUMP_VELOCITY
-		else:
-			velocity.y = JUMP_VELOCITY
-		sprite.play("jump_start")
+func handle_jump(delta):
+	jump_timer += delta
+	
+	# Smooth jump animation (parabola)
+	var progress = jump_timer / 0.3  # Jump duration 0.3 detik
+	
+	if progress >= 1.0:
+		# Jump selesai
+		is_jumping = false
+		current_layer = target_layer
+		global_position.y = base_y - (current_layer * tile_height)
+		sprite.play("idle")
+	else:
+		# Animasi jump (naik lalu turun)
+		var jump_curve = sin(progress * PI)  # Parabola
+		var jump_offset = jump_curve * JUMP_HEIGHT
+		global_position.y = jump_start_y - jump_offset
 
-func start_slide(direction_input):
-	if not is_on_floor() or is_sliding or is_attacking:
+func adjust_height_for_tiles():
+	if is_jumping:
 		return
 	
-	is_sliding = true
-	slide_timer = SLIDE_DURATION
-	slide_direction = direction_input
-	sprite.play("sliding")
+	var y_offset = base_y - global_position.y
+	var estimated_layer = int(y_offset / tile_height)
+	estimated_layer = clamp(estimated_layer, 0, 11)
+	current_layer = estimated_layer
+	z_index = current_layer
 
-func handle_slide(delta):
-	slide_timer -= delta
-	velocity.x = slide_direction * SLIDE_SPEED
+func get_layer_at_position(pos: Vector2) -> int:
+	# Hitung layer di posisi tertentu
+	var y_offset = base_y - pos.y
+	var layer = int(y_offset / tile_height)
+	return clamp(layer, 0, 11)
+
+func try_jump():
+	if is_jumping or is_attacking:
+		return
 	
-	if slide_timer <= 0:
-		is_sliding = false
-		sprite.play("idle")
+	# Cek arah movement untuk tentukan target layer
+	var direction = Vector2.ZERO
+	
+	if Input.is_key_pressed(KEY_W):
+		direction.y = -1
+	if Input.is_key_pressed(KEY_S):
+		direction.y = 1
+	if Input.is_key_pressed(KEY_A):
+		direction.x = -1
+	if Input.is_key_pressed(KEY_D):
+		direction.x = 1
+	
+	if direction == Vector2.ZERO:
+		return
+	
+	# Tentukan target layer
+	var next_pos = global_position + (direction.normalized() * 32)  # 1 tile ahead
+	var next_layer = get_layer_at_position(next_pos)
+	
+	# Cuma bisa jump kalau beda 1 layer
+	if abs(next_layer - current_layer) != 1:
+		return
+	
+	# Start jump
+	is_jumping = true
+	jump_timer = 0.0
+	jump_start_y = global_position.y
+	target_layer = next_layer
+	sprite.play("jump_start")  # Kalau ada animasi jump
+	
+	# Move sedikit ke arah target
+	velocity = direction.normalized() * SPEED * 0.5
+
+func check_water_death():
+	# Layer 11 = laut (sesuaikan dengan layer laut Anda)
+	if current_layer == 11:
+		die()
 
 func attack():
-	if is_attacking or is_sliding:
+	if is_attacking or is_jumping:
 		return
 	
 	is_attacking = true
 	attack_timer = ATTACK_DURATION
-	velocity.x = 0
+	velocity = Vector2.ZERO
 	sprite.play("kicking")
-
-func shoot():
-	if is_attacking or is_sliding:
-		return
-	
-	is_attacking = true
-	attack_timer = 0.3
-	sprite.play("shooting")
-	
-	await get_tree().create_timer(0.1).timeout
-	spawn_arrow()
-
-func spawn_arrow():
-	var arrow = ARROW_SCENE.instantiate()
-	
-	# Gunakan global_position agar posisi panah 100% akurat di layar game
-	var spawn_pos = global_position 
-	
-	# Atur offset sedikit ke depan dan sesuaikan tinggi panah (Y)
-	# Ubah angka -10 jika panah masih terlalu tinggi atau rendah dari tangan
-	var height_offset = -10 
-	var forward_offset = 30
-	
-	if sprite.flip_h:
-		arrow.direction = -1
-		arrow.global_position = spawn_pos + Vector2(-forward_offset, height_offset)
-	else:
-		arrow.direction = 1
-		arrow.global_position = spawn_pos + Vector2(forward_offset, height_offset)
-	
-	get_parent().add_child(arrow)
 
 func _unhandled_input(event):
 	if event is InputEventKey and event.pressed and not event.echo:
 		
-		if event.keycode == KEY_ENTER:
+		if event.keycode == KEY_SPACE:  # SPACE untuk jump
+			try_jump()
+		
+		elif event.keycode == KEY_ENTER:
 			attack()
-		
-		elif event.keycode == KEY_Q:
-			shoot()
-		
-		elif event.keycode == KEY_RIGHT:
-			if Input.is_key_pressed(KEY_D):
-				start_slide(1)
-		
-		elif event.keycode == KEY_LEFT:
-			if Input.is_key_pressed(KEY_A):
-				start_slide(-1)
 		
 		elif event.keycode == KEY_E:
 			throw_item()
@@ -165,28 +192,23 @@ func _unhandled_input(event):
 			kick()
 
 func update_animation():
-	if is_attacking or is_sliding:
+	if is_attacking or is_jumping:
 		return
 	
-	if not is_on_floor():
-		if velocity.y < 0:
-			sprite.play("jump_loop")
-		else:
-			sprite.play("falling_down")
-	elif velocity.x != 0:
+	if velocity.length() > 10:
 		sprite.play("running")
 	else:
 		sprite.play("idle")
 
 func kick():
-	if is_attacking or is_sliding:
+	if is_attacking or is_jumping:
 		return
 	is_attacking = true
 	attack_timer = ATTACK_DURATION
 	sprite.play("kicking")
 
 func throw_item():
-	if is_attacking or is_sliding:
+	if is_attacking or is_jumping:
 		return
 	is_attacking = true
 	attack_timer = 0.4
@@ -197,3 +219,9 @@ func take_damage():
 
 func die():
 	sprite.play("daying")
+	# Disable movement
+	set_physics_process(false)
+	
+	# Optional: Restart setelah 2 detik
+	await get_tree().create_timer(2.0).timeout
+	get_tree().reload_current_scene()

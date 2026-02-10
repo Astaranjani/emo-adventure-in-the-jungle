@@ -137,17 +137,18 @@ animations = [{
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xwhdl"]
 radius = 15.0
-height = 138.0
+height = 34.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xwhdl"]
-radius = 59.07622
+radius = 80.0
 
 [node name="NPC" type="CharacterBody2D"]
+motion_mode = 1
 script = ExtResource("1_wq8we")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
-position = Vector2(1.9073486e-06, 1.9073486e-06)
-scale = Vector2(0.2309722, 0.2309722)
+position = Vector2(-0.9999924, -1.0000076)
+scale = Vector2(0.061041653, 0.061041653)
 sprite_frames = SubResource("SpriteFrames_vxwmm")
 animation = &"running"
 
